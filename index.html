@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Carbonix · لیست قیمت</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/poster-bg.jpg" as="image">
+  <link rel="preload" href="assets/fonts/montserrat-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Darvish-VF.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+
+    <!-- ============ Editor ============ -->
+    <section class="panel" aria-labelledby="title">
+      <header class="topbar">
+        <div class="brand">
+          <img src="assets/logo.svg" alt="" width="15" height="20">
+          <span class="brand-name" dir="ltr">Carbonix</span>
+          <span class="brand-sep" aria-hidden="true">/</span>
+          <span class="brand-page">لیست قیمت</span>
+        </div>
+        <span class="saved" id="saved"><i aria-hidden="true"></i>ذخیره خودکار</span>
+      </header>
+
+      <div class="intro">
+        <h1 id="title">قیمت‌ها</h1>
+        <p class="subtle" id="lastExport"></p>
+      </div>
+
+      <div class="list-head">
+        <span>دستگاه</span>
+        <div class="seg" role="radiogroup" aria-label="واحد ورود قیمت" data-group="unit">
+          <button type="button" role="radio" data-value="m">میلیون</button>
+          <button type="button" role="radio" data-value="full">عدد کامل</button>
+        </div>
+      </div>
+
+      <form id="prices" class="list" novalidate autocomplete="off"></form>
+
+      <div class="setting">
+        <div>
+          <span class="setting-title">کیفیت خروجی</span>
+          <span class="subtle" id="qualityHint"></span>
+        </div>
+        <div class="seg" role="radiogroup" aria-label="کیفیت خروجی" data-group="quality">
+          <button type="button" role="radio" data-value="hq">چاپ</button>
+          <button type="button" role="radio" data-value="lite">سبک</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Preview ============ -->
+    <section class="stage" aria-label="پیش‌نمایش">
+      <div class="stage-bar">
+        <span class="stage-title">پیش‌نمایش</span>
+        <span class="stage-meta" dir="ltr">A4 · 2480 × 3508</span>
+        <button type="button" class="icon-btn" id="zoomBtn" aria-label="نمایش بزرگ" title="نمایش بزرگ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h5v5M9 20H4v-5M20 4l-6 6M4 20l6-6"/></svg>
+        </button>
+      </div>
+      <div class="stage-canvas">
+        <div class="poster is-loading" id="frame">
+          <canvas id="poster" aria-label="پیش‌نمایش لیست قیمت" role="img"></canvas>
+          <div class="spots" id="spots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Actions ============ -->
+    <div class="dock">
+      <p class="dock-note" id="exportNote" dir="auto"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="pdfBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>
+          <span>PDF</span>
+        </button>
+        <button type="button" class="btn" id="pngBtn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 20h14"/></svg>
+          <span>PNG</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="shareBtn" hidden aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="lightbox" id="lightbox" aria-label="نمایش بزرگ">
+    <button type="button" class="icon-btn lb-close" id="lbClose" aria-label="بستن">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="lb-scroll"><img id="lbImg" alt="لیست قیمت"></div>
+  </dialog>
+
+  <script src="js/pdf.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
